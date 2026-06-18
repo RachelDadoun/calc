@@ -1,0 +1,60 @@
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>דיווח שעות</title>
+<link href="hours.css" rel="stylesheet" type="text/css"/>
+<script src="hours.js"></script>
+</head>
+<body onload="init()">
+<div id="app" dir="rtl">
+
+<h1>מערכת דיווח שעות</h1>
+
+<section class="card">
+	<h2>עובדים</h2>
+	<input id="newEmpName" type="text" placeholder="שם עובד חדש"/>
+	<button onclick="addEmployee()">הוסף עובד</button>
+	<div id="employeeList"></div>
+</section>
+
+<section class="card">
+	<h2>שעון נוכחות</h2>
+	<select id="empSelect"></select>
+	<button id="clockInBtn" onclick="clockIn()">כניסה</button>
+	<button id="clockOutBtn" onclick="clockOut()">יציאה</button>
+	<span id="clockStatus"></span>
+</section>
+
+<section class="card">
+	<h2>רשומות</h2>
+	<table id="recordsTable">
+		<thead>
+			<tr>
+				<th>עובד</th>
+				<th>תאריך</th>
+				<th>כניסה</th>
+				<th>יציאה</th>
+				<th>שעות</th>
+				<th>פעולות</th>
+			</tr>
+		</thead>
+		<tbody id="recordsBody"></tbody>
+	</table>
+</section>
+
+<section class="card">
+	<h2>סיכום</h2>
+	<label><input type="radio" name="period" value="week" checked onchange="renderSummary()"/> שבועי</label>
+	<label><input type="radio" name="period" value="month" onchange="renderSummary()"/> חודשי</label>
+	<div id="summary"></div>
+</section>
+
+<section class="card">
+	<h2>ייבוא / ייצוא</h2>
+	<button onclick="exportData()">הורד קובץ JSON</button>
+	<input id="importFile" type="file" accept="application/json" onchange="importData(event)"/>
+</section>
+
+</div>
+</body>
+</html>
